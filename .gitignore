@@ -35,10 +35,10 @@ Thumbs.db
 history/
 
 # Specs
-specs/
+# specs/
 
 # PHR (Prompt History Records)
-history/prompts/
+# history/prompts/
 
 # ADR (Architecture Decision Records)
 history/adr/
