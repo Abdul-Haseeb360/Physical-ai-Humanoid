@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.specify/scripts/bash/create-phr.sh:*)",
+      "Bash(git fetch:*)",
+      "Bash(powershell:*)",
+      "Bash(git checkout:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(npx create-docusaurus@latest:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(Write-Output:*)",
+      "Bash(Set-Content -Path .npmignore)",
+      "Bash(D:\\Web Development\\AIGIC\\Quater 04 AgenticAI\\Hackathon\\physical-ai-humanoid-book\\.specify\\scripts\\powershell\\check-prerequisites.ps1:*)",
+      "Bash(.specify/scripts/powershell/check-prerequisites.ps1:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

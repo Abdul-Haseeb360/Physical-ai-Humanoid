@@ -1,0 +1,55 @@
+# Gitignore for Node.js/Docusaurus project
+
+# Node.js
+node_modules/
+dist/
+build/
+*.log
+.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+.cache/
+
+# Docusaurus
+.docusaurus/
+build/
+static/js/*.map
+static/css/*.map
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# IDEs
+.idea/
+
+# History files
+history/
+
+# Specs
+specs/
+
+# PHR (Prompt History Records)
+history/prompts/
+
+# ADR (Architecture Decision Records)
+history/adr/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Universal
+*.tmp
+*.swp
