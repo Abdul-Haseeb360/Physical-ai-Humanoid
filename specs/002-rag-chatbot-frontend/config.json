@@ -1,0 +1,28 @@
+{
+  "specify": {
+    "feature": "rag-chatbot-frontend",
+    "branch": "002-rag-chatbot-frontend",
+    "spec_path": "specs/002-rag-chatbot-frontend/spec.md",
+    "plan_path": "specs/002-rag-chatbot-frontend/plan.md",
+    "artifacts": {
+      "research": "specs/002-rag-chatbot-frontend/research.md",
+      "data_model": "specs/002-rag-chatbot-frontend/data-model.md",
+      "contracts": "specs/002-rag-chatbot-frontend/contracts/",
+      "quickstart": "specs/002-rag-chatbot-frontend/quickstart.md"
+    }
+  },
+  "project": {
+    "type": "web_application",
+    "structure": {
+      "frontend": "physical-ai-book/",
+      "backend": "backend/"
+    },
+    "technologies": [
+      "React",
+      "Docusaurus",
+      "FastAPI",
+      "TypeScript",
+      "JavaScript"
+    ]
+  }
+}
