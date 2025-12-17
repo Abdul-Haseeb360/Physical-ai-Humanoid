@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-knowledge-ingestion"
+version = "0.1.0"
+description = "RAG Knowledge Ingestion Pipeline for Docusaurus Book"
+authors = [{name = "AI Developer", email = "developer@example.com"}]
+dependencies = [
+    "cohere>=4.0.0",
+    "qdrant-client>=1.6.0",
+    "requests>=2.28.0",
+    "beautifulsoup4>=4.11.0",
+    "python-dotenv>=0.19.0"
+]

@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  rag-agent-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - COHERE_API_KEY=${COHERE_API_KEY}
+      - QDRANT_API_KEY=${QDRANT_API_KEY}
+      - QDRANT_URL=${QDRANT_URL}
+      - LOG_LEVEL=INFO
+      - DEBUG=False
+    env_file:
+      - .backend.env
+    depends_on:
+      - qdrant
+    networks:
+      - rag-network
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      - QDRANT_API_KEY=${QDRANT_API_KEY}
+    networks:
+      - rag-network
+
+volumes:
+  qdrant_data:
+
+networks:
+  rag-network:
+    driver: bridge

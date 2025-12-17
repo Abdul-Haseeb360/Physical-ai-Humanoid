@@ -1,0 +1,169 @@
+openapi: 3.0.0
+info:
+  title: RAG Query API
+  description: API for querying the RAG agent with user questions and context
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+  - url: https://api.example.com
+    description: Production server
+
+paths:
+  /api/query:
+    post:
+      summary: Submit a query to the RAG agent
+      description: Send a user query to the RAG agent with optional context for processing
+      operationId: submitQuery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+      responses:
+        '200':
+          description: Successful response from the RAG agent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '400':
+          description: Bad request - invalid query format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - RAG
+
+components:
+  schemas:
+    QueryRequest:
+      type: object
+      required:
+        - query
+      properties:
+        query:
+          type: string
+          description: The user's natural language question
+          example: "What are the key principles of humanoid robotics?"
+        context:
+          $ref: '#/components/schemas/QueryContext'
+        sessionId:
+          type: string
+          description: Optional session identifier for maintaining conversation context
+          example: "sess-abc123xyz"
+
+    QueryContext:
+      type: object
+      properties:
+        selectedText:
+          type: string
+          description: Text that was selected by the user when asking the question
+          example: "Humanoid robots are robots that are specifically built to resemble humans..."
+        currentPageUrl:
+          type: string
+          description: URL of the page where the query was submitted
+          example: "https://physical-ai-humanoid-book-murex.vercel.app/docs/introduction"
+        currentPageTitle:
+          type: string
+          description: Title of the current page
+          example: "Introduction to Humanoid Robotics"
+        additionalContext:
+          type: string
+          description: Additional context provided by the user
+          example: "I'm studying for my robotics exam"
+
+    QueryResponse:
+      type: object
+      required:
+        - answer
+        - sources
+        - queryId
+      properties:
+        answer:
+          type: string
+          description: The agent's response to the query
+          example: "The key principles of humanoid robotics include bipedal locomotion, human-like manipulation, and social interaction capabilities..."
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceReference'
+        queryId:
+          type: string
+          description: Unique identifier for the original query
+          example: "query-xyz789"
+        confidence:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Confidence score for the response
+          example: 0.85
+        timestamp:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp of response generation
+          example: "2025-12-16T10:30:00Z"
+
+    SourceReference:
+      type: object
+      required:
+        - documentId
+        - url
+        - contentSnippet
+      properties:
+        documentId:
+          type: string
+          description: Identifier for the source document
+          example: "doc-intro-robotics"
+        title:
+          type: string
+          description: Title of the source document
+          example: "Introduction to Robotics"
+        url:
+          type: string
+          format: uri
+          description: URL to the source document
+          example: "https://physical-ai-humanoid-book-murex.vercel.app/docs/introduction"
+        contentSnippet:
+          type: string
+          description: Snippet of content that was referenced
+          example: "Humanoid robots are robots that are specifically built to resemble humans..."
+        similarityScore:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: How relevant this source was to the query
+          example: 0.92
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error code
+          example: "QUERY_ERROR"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "Query could not be processed due to invalid format"
+        details:
+          type: object
+          description: Additional error details (optional)
+          example: {"field": "query", "reason": "must not be empty"}
+
+tags:
+  - name: RAG
+    description: RAG (Retrieval-Augmented Generation) related endpoints

@@ -1,0 +1,84 @@
+# Configuration Schema: RAG Knowledge Ingestion Pipeline
+
+## Ingestion Configuration
+
+```json
+{
+  "source_base_url": "https://physical-ai-humanoid-book-murex.vercel.app/",
+  "chunk_size": 1000,
+  "chunk_overlap": 100,
+  "max_concurrent_requests": 5,
+  "cohere_model": "embed-multilingual-v3.0",
+  "qdrant_collection_name": "rag-chatbot",
+  "selectors": {
+    "content": ["main div.docItemContainer", "article"],
+    "title": ["title", "h1"],
+    "links": ["a[href^='/']"]
+  },
+  "exclude_patterns": [
+    "tag:*",
+    "category:*",
+    "*.html"
+  ]
+}
+```
+
+## Data Schema
+
+### Content Chunk Schema
+```json
+{
+  "type": "object",
+  "properties": {
+    "id": {"type": "string"},
+    "text": {"type": "string"},
+    "url": {"type": "string", "format": "uri"},
+    "title": {"type": "string"},
+    "hierarchy_path": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "metadata": {"type": "object"}
+  },
+  "required": ["id", "text", "url", "title"]
+}
+```
+
+### Embedding Vector Schema
+```json
+{
+  "type": "object",
+  "properties": {
+    "chunk_id": {"type": "string"},
+    "vector": {"type": "array", "items": {"type": "number"}},
+    "model_version": {"type": "string"}
+  },
+  "required": ["chunk_id", "vector", "model_version"]
+}
+```
+
+### Ingestion Job Schema
+```json
+{
+  "type": "object",
+  "properties": {
+    "id": {"type": "string"},
+    "status": {"type": "string", "enum": ["pending", "running", "completed", "failed"]},
+    "progress": {"type": "number", "minimum": 0, "maximum": 100},
+    "total_pages": {"type": "integer", "minimum": 0},
+    "processed_pages": {"type": "integer", "minimum": 0},
+    "start_time": {"type": "string", "format": "date-time"},
+    "end_time": {"type": "string", "format": "date-time"},
+    "error_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {"type": "string", "format": "date-time"},
+          "url": {"type": "string"},
+          "error": {"type": "string"}
+        }
+      }
+    }
+  },
+  "required": ["id", "status", "progress", "total_pages", "processed_pages", "start_time"]
+}
+```
